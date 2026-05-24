@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Милана — Матрица судьбы и Таро</title>
+
+  <!-- ШРИФТЫ: DM Serif Display — дисплейный, DM Sans — текст -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════
+       ТОКЕНЫ ДИЗАЙНА — меняйте цвета только здесь
+    ═══════════════════════════════════════════════════ */
+    :root {
+      /* Палитра */
+      --white:       #ffffff;
+      --cream:       #fdf8f6;        /* фон страницы */
+      --cream-2:     #faf3f0;        /* фон секций */
+
+      --rose-light:  #f9e0e5;        /* нежнейший розовый */
+      --rose-mid:    #f5c4d1;        /* средний розовый */
+      --rose:        #e8a9b9;        /* акцент */
+      --rose-dark:   #d48a9e;        /* тёмный розовый, hover */
+
+      --black:       #1a1a1a;        /* основной текст */
+      --gray-dark:   #2e2e2e;        /* вторичный текст */
+      --gray-mid:    #6b6b6b;        /* приглушённый текст */
+      --gray-light:  #e8e4e1;        /* тонкие рамки/делители */
+
+      /* Типографика */
+      --ff-display: 'DM Serif Display', Georgia, serif;
+      --ff-body:    'DM Sans', system-ui, sans-serif;
+
+      /* Система */
+      --radius:     10px;
+      --radius-lg:  20px;
+      --radius-xl:  32px;
+      --ease:       cubic-bezier(.4, 0, .2, 1);
+      --duration:   .35s;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       RESET
+    ═══════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--black);
+      font-family: var(--ff-body);
+      font-size: clamp(14px, 1vw + .5rem, 16px);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ═══════════════════════════════════════════════════
+       УТИЛИТЫ
+    ═══════════════════════════════════════════════════ */
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+    }
+
+    /* Лейбл-бейдж над заголовком */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: var(--rose-light);
+      color: var(--rose-dark);
+      border-radius: 50px;
+      padding: .3rem .9rem;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    /* Заголовки секций */
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--black);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--rose-dark);
+    }
+
+    /* Кнопка */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .85rem 1.9rem;
+      border-radius: 50px;
+      font-family: var(--ff-body);
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      border: 1.5px solid transparent;
+      transition: background var(--duration) var(--ease),
+                  color     var(--duration) var(--ease),
+                  border-color var(--duration) var(--ease),
+                  transform var(--duration) var(--ease),
+                  box-shadow var(--duration) var(--ease);
+    }
+
+    /* Розовая кнопка → инверсия при наведении */
+    .btn-rose {
+      background: var(--rose-mid);
+      color: var(--black);
+      border-color: var(--rose-mid);
+    }
+    .btn-rose:hover {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26,26,26,.14);
+    }
+
+    /* Контурная кнопка */
+    .btn-outline {
+      background: transparent;
+      color: var(--black);
+      border-color: var(--gray-light);
+    }
+    .btn-outline:hover {
+      background: var(--rose-light);
+      border-color: var(--rose-mid);
+      transform: translateY(-2px);
+    }
+
+    /* Анимация появления при скролле */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* Делитель */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--gray-light);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       НАВИГАЦИЯ
+    ═══════════════════════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 0;
+      transition: background var(--duration), box-shadow var(--duration);
+    }
+    .nav.scrolled {
+      background: rgba(253,248,246,.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 var(--gray-light);
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    /* Логотип */
+    .nav__logo {
+      font-family: var(--ff-display);
+      font-size: 1.3rem;
+      color: var(--black);
+      letter-spacing: .01em;
+      white-space: nowrap;
+    }
+
+    /* Ссылки */
+    .nav__links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav__links a {
+      font-size: .8rem;
+      font-weight: 400;
+      color: var(--gray-mid);
+      letter-spacing: .04em;
+      transition: color var(--duration);
+    }
+    .nav__links a:hover { color: var(--black); }
+
+    /* Кнопка «Записаться» в навбаре */
+    .nav__cta { display: inline-flex; }
+
+    /* Бургер */
+    .nav__burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav__burger span {
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: transform var(--duration), opacity var(--duration);
+    }
+
+    /* Мобильное меню */
+    .nav__mobile {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.2rem;
+    }
+    .nav__mobile.open { display: flex; }
+    .nav__mobile a {
+      font-family: var(--ff-display);
+      font-size: 2.2rem;
+      color: var(--black);
+      transition: color var(--duration);
+    }
+    .nav__mobile a:hover { color: var(--rose-dark); }
+    .nav__mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--gray-mid);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════ */
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 100px 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Фоновые декоративные круги */
+    .hero__circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero__circle-1 {
+      width: clamp(320px, 50vw, 600px);
+      height: clamp(320px, 50vw, 600px);
+      background: radial-gradient(circle, var(--rose-light) 0%, transparent 70%);
+      top: -10%; right: -8%;
+      opacity: .7;
+    }
+    .hero__circle-2 {
+      width: clamp(200px, 35vw, 400px);
+      height: clamp(200px, 35vw, 400px);
+      background: radial-gradient(circle, var(--rose-light) 0%, transparent 70%);
+      bottom: 0; left: -5%;
+      opacity: .55;
+    }
+
+    /* Тонкая орнаментальная линия */
+    .hero__line {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(520px, 90vw);
+      height: min(520px, 90vw);
+      border: 1px solid rgba(228,169,185,.25);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .hero__line-2 {
+      width: min(360px, 70vw);
+      height: min(360px, 70vw);
+      border-color: rgba(228,169,185,.15);
+      animation-delay: -3s;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1);   opacity: 1; }
+      50%       { transform: translate(-50%, -50%) scale(1.04); opacity: .6; }
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 700px;
+      padding-inline: 1rem;
+    }
+
+    /* Имя-тег над заголовком */
+    .hero__name-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      border: 1px solid var(--rose-mid);
+      border-radius: 50px;
+      padding: .35rem 1.1rem;
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--rose-dark);
+      margin-bottom: 1.75rem;
+    }
+    .hero__name-tag::before {
+      content: '';
+      display: block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--rose);
+    }
+
+    /* Главный заголовок */
+    .hero__title {
+      font-family: var(--ff-display);
+      font-size: clamp(3.2rem, 9vw, 6.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      color: var(--black);
+      margin-bottom: 1.25rem;
+    }
+    .hero__title em {
+      font-style: italic;
+      color: var(--rose-dark);
+    }
+
+    /* Подзаголовок */
+    .hero__sub {
+      font-family: var(--ff-display);
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gray-mid);
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Скролл-стрелка */
+    .hero__scroll-hint {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .35rem;
+      color: var(--gray-mid);
+      font-size: .65rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      animation: scrollDrop 2.6s ease-in-out infinite;
+    }
+    @keyframes scrollDrop {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+    .hero__scroll-hint svg { width: 16px; opacity: .5; }
+
+    /* ═══════════════════════════════════════════════════
+       О МНЕ
+    ═══════════════════════════════════════════════════ */
+    .about {
+      padding: clamp(4rem, 9vw, 8rem) 0;
+      background: var(--white);
+    }
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(2.5rem, 6vw, 6rem);
+      align-items: center;
+    }
+
+    /* Фото-блок */
+    .about__visual {
+      position: relative;
+    }
+
+    /* Замените <div class="about__photo"> на <img src="your.jpg" class="about__photo" alt="Милана"> */
+    .about__photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(160deg, rgba(249,224,229,.8) 0%, rgba(245,196,209,.4) 100%),
+        url('https://images.unsplash.com/photo-1516914589923-f105f1535f88?w=700&auto=format&fit=crop&q=60')
+        center/cover no-repeat;
+      position: relative;
+    }
+
+    /* Декоративная рамка */
+    .about__visual::before {
+      content: '';
+      position: absolute;
+      inset: -12px 12px 12px -12px;
+      border: 1px solid var(--rose-mid);
+      border-radius: var(--radius-xl);
+      z-index: 0;
+    }
+    .about__photo { position: relative; z-index: 1; }
+
+    /* Бейдж «5 лет» */
+    .about__badge {
+      position: absolute;
+      z-index: 2;
+      bottom: -1rem; right: -1rem;
+      background: var(--white);
+      border: 1px solid var(--rose-light);
+      border-radius: var(--radius-lg);
+      padding: .9rem 1.2rem;
+      box-shadow: 0 8px 32px rgba(228,169,185,.22);
+      text-align: center;
+      min-width: 90px;
+    }
+    .about__badge strong {
+      display: block;
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      color: var(--rose-dark);
+      line-height: 1;
+    }
+    .about__badge span {
+      font-size: .65rem;
+      letter-spacing: .06em;
+      color: var(--gray-mid);
+      text-transform: uppercase;
+    }
+
+    /* Текст о себе */
+    .about__header { margin-bottom: 1.5rem; }
+    .about__text p {
+      font-size: .9rem;
+      color: var(--gray-dark);
+      margin-bottom: .9rem;
+    }
+    .about__text p strong { color: var(--black); font-weight: 500; }
+
+    /* Строки с фактами */
+    .about__facts {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+    .about__fact {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      font-size: .85rem;
+      color: var(--gray-dark);
+    }
+    .about__fact-dot {
+      flex-shrink: 0;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--rose);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       УСЛУГИ
+    ═══════════════════════════════════════════════════ */
+    .services {
+      padding: clamp(4rem, 9vw, 8rem) 0;
+      background: var(--cream-2);
+    }
+    .services__head {
+      text-align: center;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+    .services__head p {
+      margin-top: .75rem;
+      font-size: .9rem;
+      color: var(--gray-mid);
+      max-width: 480px;
+      margin-inline: auto;
+    }
+
+    /* Метки групп */
+    .services__group-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .services__group-label span {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      white-space: nowrap;
+    }
+    .services__group-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-light);
+    }
+
+    /* Сетка группы */
+    .services__group {
+      margin-bottom: 3.5rem;
+    }
+    .services__group:last-child { margin-bottom: 0; }
+
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .services__grid--2 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Карточка услуги */
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--rose-light);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+      transition:
+        transform var(--duration) var(--ease),
+        border-color var(--duration) var(--ease),
+        box-shadow var(--duration) var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rose-light), var(--rose));
+      opacity: 0;
+      transition: opacity var(--duration);
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--rose-mid);
+      box-shadow: 0 12px 40px rgba(228,169,185,.2);
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-card__num {
+      font-family: var(--ff-display);
+      font-size: .85rem;
+      font-style: italic;
+      color: var(--rose);
+    }
+    .service-card__title {
+      font-family: var(--ff-display);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--black);
+      line-height: 1.3;
+    }
+    .service-card__desc {
+      font-size: .82rem;
+      color: var(--gray-mid);
+      flex: 1;
+      line-height: 1.6;
+    }
+    .service-card__footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 1px solid var(--gray-light);
+      padding-top: .9rem;
+      margin-top: .2rem;
+    }
+    .service-card__price {
+      font-family: var(--ff-display);
+      font-size: 1.35rem;
+      color: var(--black);
+    }
+    .service-card__duration {
+      font-size: .7rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       ОТЗЫВЫ
+    ═══════════════════════════════════════════════════ */
+    .reviews {
+      padding: clamp(4rem, 9vw, 8rem) 0;
+      background: var(--white);
+    }
+    .reviews__head { text-align: center; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+
+    /* Карусель */
+    .carousel {
+      position: relative;
+      overflow: hidden;
+    }
+    .carousel__track {
+      display: flex;
+      gap: 1.25rem;
+      transition: transform .55s cubic-bezier(.4,0,.2,1);
+    }
+
+    .review-card {
+      flex: 0 0 calc(33.333% - .85rem);
+      background: var(--cream);
+      border: 1px solid var(--rose-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .review-card__stars {
+      display: flex;
+      gap: 2px;
+      color: var(--rose);
+      font-size: .95rem;
+    }
+    .review-card__text {
+      font-family: var(--ff-display);
+      font-size: 1rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gray-dark);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .review-card__author {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .review-card__avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-light), var(--rose-mid));
+      display: grid;
+      place-items: center;
+      font-family: var(--ff-display);
+      font-size: .95rem;
+      color: var(--rose-dark);
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+    .review-card__name { font-size: .85rem; font-weight: 500; color: var(--black); }
+    .review-card__date { font-size: .72rem; color: var(--gray-mid); }
+
+    /* Управление каруселью */
+    .carousel__controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .carousel__arrow {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--gray-light);
+      background: var(--white);
+      color: var(--black);
+      display: grid;
+      place-items: center;
+      transition: var(--duration);
+    }
+    .carousel__arrow:hover {
+      background: var(--rose-light);
+      border-color: var(--rose-mid);
+    }
+    .carousel__dots { display: flex; gap: .5rem; align-items: center; }
+    .carousel__dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gray-light);
+      border: none;
+      transition: var(--duration);
+    }
+    .carousel__dot.active {
+      background: var(--rose);
+      width: 18px;
+      border-radius: 3px;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       ФОРМА ОБРАТНОЙ СВЯЗИ
+    ═══════════════════════════════════════════════════ */
+    .contact {
+      padding: clamp(4rem, 9vw, 8rem) 0;
+      background: var(--cream-2);
+    }
+    .contact__inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(2.5rem, 6vw, 6rem);
+      align-items: start;
+    }
+    .contact__info .section-title { margin: .75rem 0 1.25rem; }
+    .contact__info p {
+      font-size: .88rem;
+      color: var(--gray-mid);
+      margin-bottom: 2rem;
+      line-height: 1.75;
+    }
+
+    /* Соцсети в блоке контактов */
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      font-size: .85rem;
+      color: var(--gray-dark);
+      transition: color var(--duration);
+    }
+    .social-link:hover { color: var(--rose-dark); }
+    .social-link__icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--rose-light);
+      background: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: .95rem;
+      transition: border-color var(--duration), background var(--duration);
+      flex-shrink: 0;
+    }
+    .social-link:hover .social-link__icon {
+      border-color: var(--rose-mid);
+      background: var(--rose-light);
+    }
+
+    /* Форма */
+    .contact-form {
+      background: var(--white);
+      border: 1px solid var(--rose-light);
+      border-radius: var(--radius-xl);
+      padding: clamp(1.75rem, 4vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group label {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--cream);
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius);
+      padding: .8rem 1rem;
+      font-family: var(--ff-body);
+      font-size: .9rem;
+      color: var(--black);
+      outline: none;
+      width: 100%;
+      transition: border-color var(--duration), box-shadow var(--duration);
+    }
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e8a9b9' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+    .form-group select option { background: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--gray-light); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--rose-mid);
+      box-shadow: 0 0 0 3px rgba(245,196,209,.25);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .contact-form .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* Модальное «Спасибо» */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,26,26,.5);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      place-items: center;
+    }
+    .modal-overlay.open { display: grid; }
+    .modal {
+      background: var(--white);
+      border: 1px solid var(--rose-light);
+      border-radius: var(--radius-xl);
+      padding: 3rem 2.5rem;
+      text-align: center;
+      max-width: 400px;
+      width: calc(100% - 2rem);
+      position: relative;
+      animation: modalIn .4s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(.9) translateY(16px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .modal__close {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: var(--gray-mid);
+    }
+    .modal__icon { font-size: 2.5rem; margin-bottom: .75rem; }
+    .modal__title {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      color: var(--black);
+      margin-bottom: .6rem;
+    }
+    .modal__text {
+      font-size: .87rem;
+      color: var(--gray-mid);
+      margin-bottom: 1.75rem;
+      line-height: 1.7;
+    }
+    .modal .btn { width: 100%; justify-content: center; }
+
+    /* ═══════════════════════════════════════════════════
+       ФУТЕР
+    ═══════════════════════════════════════════════════ */
+    .footer {
+      border-top: 1px solid var(--gray-light);
+      padding: 2.25rem 0;
+      background: var(--white);
+    }
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .footer__copy { font-size: .78rem; color: var(--gray-mid); }
+
+    /* Иконки соцсетей в футере */
+    .footer__socials { display: flex; gap: .6rem; }
+    .footer__social {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--gray-light);
+      display: grid;
+      place-items: center;
+      font-size: .9rem;
+      color: var(--gray-mid);
+      transition: var(--duration);
+    }
+    .footer__social:hover {
+      border-color: var(--rose-mid);
+      color: var(--rose-dark);
+      background: var(--rose-light);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       АДАПТИВНОСТЬ
+    ═══════════════════════════════════════════════════ */
+    @media (max-width: 960px) {
+      .nav__links, .nav__cta { display: none; }
+      .nav__burger { display: flex; }
+
+      .about__grid { grid-template-columns: 1fr; }
+      .about__visual { max-width: 360px; margin-inline: auto; }
+
+      .services__grid,
+      .services__grid--2 { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
+
+      .carousel__track .review-card { flex-basis: calc(100% - 1.25rem); }
+
+      .contact__inner { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .hero__actions { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════
+       НАВИГАЦИЯ
+  ═══════════════════════════════════════════════════ -->
+  <nav class="nav" id="nav" aria-label="Главное меню">
+    <div class="container">
+      <div class="nav__inner">
+
+        <!-- ЛОГОТИП — меняйте текст -->
+        <a href="#hero" class="nav__logo">Милана</a>
+
+        <ul class="nav__links">
+          <li><a href="#about">Обо мне</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#contact">Запись</a></li>
+        </ul>
+
+        <a href="#contact" class="btn btn-rose nav__cta" style="padding:.65rem 1.4rem; font-size:.78rem;">
+          Записаться
+        </a>
+
+        <button class="nav__burger" id="burgerBtn" aria-label="Меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Мобильное меню -->
+  <div class="nav__mobile" id="mobileMenu" role="dialog" aria-label="Навигация">
+    <button class="nav__mobile-close" id="mobileClose" aria-label="Закрыть">✕</button>
+    <a href="#about"    onclick="closeMobile()">Обо мне</a>
+    <a href="#services" onclick="closeMobile()">Услуги</a>
+    <a href="#reviews"  onclick="closeMobile()">Отзывы</a>
+    <a href="#contact"  onclick="closeMobile()">Записаться</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════════ -->
+  <section class="hero" id="hero" aria-label="Главный экран">
+    <!-- Декоративные круги (параллакс через JS) -->
+    <div class="hero__circle hero__circle-1" id="heroCircle1" aria-hidden="true"></div>
+    <div class="hero__circle hero__circle-2" id="heroCircle2" aria-hidden="true"></div>
+
+    <!-- Орнаментальные кольца -->
+    <div class="hero__line" aria-hidden="true"></div>
+    <div class="hero__line hero__line-2" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <!-- Тег над заголовком -->
+      <div class="hero__name-tag reveal" aria-hidden="true">
+        Матрица судьбы &amp; Таро
+      </div>
+
+      <!-- ГЛАВНЫЙ ЗАГОЛОВОК — меняйте текст -->
+      <h1 class="hero__title reveal reveal-delay-1">
+        Привет,<br>я&nbsp;<em>Милана</em>
+      </h1>
+
+      <!-- ПОДЗАГОЛОВОК -->
+      <p class="hero__sub reveal reveal-delay-2">
+        Помогаю понять себя через матрицу судьбы и&nbsp;таро.<br>
+        Без мистики — только честный и&nbsp;бережный разбор.
+      </p>
+
+      <div class="hero__actions reveal reveal-delay-3">
+        <a href="#contact" class="btn btn-rose">
+          Записаться на сеанс
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#services" class="btn btn-outline">Посмотреть услуги</a>
+      </div>
+    </div>
+
+    <!-- Скролл-подсказка -->
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <svg viewBox="0 0 16 26" fill="none">
+        <rect x="1" y="1" width="14" height="24" rx="7" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="8" cy="7" r="2.5" fill="currentColor"/>
+      </svg>
+      <span>Листай</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       О МНЕ
+  ═══════════════════════════════════════════════════ -->
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about__grid">
+
+        <!-- ФОТО
+             Замените содержимое блока .about__photo на:
+             <img src="your-photo.jpg" alt="Милана" class="about__photo"> -->
+        <div class="about__visual reveal">
+          <div class="about__photo"
+               role="img"
+               aria-label="Фото Миланы"
+               style="background-image:
+                 linear-gradient(160deg, rgba(249,224,229,.2) 0%, rgba(245,196,209,.1) 100%),
+                 url('photo_2026-05-24_23-19-25.jpg');">
+          </div>
+          <div class="about__badge">
+            <strong>5</strong>
+            <span>лет практики</span>
+          </div>
+        </div>
+
+        <!-- ТЕКСТ О СЕБЕ — меняйте на свой -->
+        <div class="about__text">
+          <div class="about__header">
+            <span class="badge reveal">Обо мне</span>
+            <h2 class="section-title reveal reveal-delay-1" id="about-heading">
+              Меня зовут<br><em>Милана</em>
+            </h2>
+          </div>
+
+          <div class="reveal reveal-delay-2">
+            <p>
+              Я практикую матрицу судьбы и&nbsp;таро с&nbsp;2020 года.
+              За это время провела <strong>более 600 консультаций</strong> —
+              и&nbsp;научилась одному главному: карты и&nbsp;матрица работают,
+              когда человек готов быть честным с&nbsp;собой.
+            </p>
+            <p>
+              Мой подход — спокойный и&nbsp;без нагнетания. Я не предсказываю будущее
+              как приговор. Я помогаю <strong>увидеть свои сильные стороны</strong>,
+              разобраться в&nbsp;ситуации и&nbsp;найти направление, которое уже есть внутри.
+            </p>
+            <p>
+              Также веду популярный <strong>TikTok-блог о&nbsp;метафизике и&nbsp;матрице судьбы</strong> —
+              там просто о&nbsp;сложном, без заумных терминов.
+            </p>
+          </div>
+
+          <div class="about__facts reveal reveal-delay-3">
+            <div class="about__fact">
+              <div class="about__fact-dot"></div>
+              <span>5 лет практики, с&nbsp;2020 года</span>
+            </div>
+            <div class="about__fact">
+              <div class="about__fact-dot"></div>
+              <span>Более 600 индивидуальных консультаций</span>
+            </div>
+            <div class="about__fact">
+              <div class="about__fact-dot"></div>
+              <span>TikTok-блог о&nbsp;матрице судьбы и&nbsp;метафизике</span>
+            </div>
+            <div class="about__fact">
+              <div class="about__fact-dot"></div>
+              <span>Работаю онлайн — в&nbsp;удобное для вас время</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       УСЛУГИ
+  ═══════════════════════════════════════════════════ -->
+  <section class="services" id="services" aria-labelledby="services-heading">
+    <div class="container">
+
+      <div class="services__head">
+        <span class="badge reveal">Услуги и цены</span>
+        <h2 class="section-title reveal reveal-delay-1" id="services-heading">
+          Форматы <em>работы</em>
+        </h2>
+        <p class="reveal reveal-delay-2">
+          Выберите то, что откликается — или напишите, если не уверены, с&nbsp;чего начать.
+        </p>
+      </div>
+
+      <!-- ГРУППА 1: МАТРИЦА СУДЬБЫ -->
+      <div class="services__group reveal">
+        <div class="services__group-label">
+          <span>Матрица судьбы</span>
+        </div>
+        <div class="services__grid">
+
+          <!-- Карточка 1.1 -->
+          <article class="service-card">
+            <div class="service-card__num">01</div>
+            <h3 class="service-card__title">Личная матрица судьбы</h3>
+            <p class="service-card__desc">
+              Глубокий разбор энергетики, сильных сторон и&nbsp;жизненных сценариев
+              по вашей дате рождения.
+            </p>
+            <div class="service-card__footer">
+              <span class="service-card__price">2&nbsp;500 ₽</span>
+              <span class="service-card__duration">60 мин</span>
+            </div>
+          </article>
+
+          <!-- Карточка 1.2 -->
+          <article class="service-card">
+            <div class="service-card__num">02</div>
+            <h3 class="service-card__title">Матрица совместимости</h3>
+            <p class="service-card__desc">
+              Анализ взаимодействия двух людей: что объединяет, где точки роста
+              и&nbsp;как выстраивать диалог.
+            </p>
+            <div class="service-card__footer">
+              <span class="service-card__price">3&nbsp;200 ₽</span>
+              <span class="service-card__duration">75 мин</span>
+            </div>
+          </article>
+
+          <!-- Карточка 1.3 -->
+          <article class="service-card">
+            <div class="service-card__num">03</div>
+            <h3 class="service-card__title">Полный разбор матрицы</h3>
+            <p class="service-card__desc">
+              Предназначение, деньги, отношения и&nbsp;родовые программы —
+              развёрнутый разбор всех ключевых зон.
+            </p>
+            <div class="service-card__footer">
+              <span class="service-card__price">4&nbsp;000 ₽</span>
+              <span class="service-card__duration">90 мин</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- ГРУППА 2: РАСКЛАДЫ НА СИТУАЦИЮ -->
+      <div class="services__group reveal reveal-delay-2">
+        <div class="services__group-label">
+          <span>Расклады на ситуацию</span>
+        </div>
+        <div class="services__grid services__grid--2">
+
+          <!-- Карточка 2.1 -->
+          <article class="service-card">
+            <div class="service-card__num">04</div>
+            <h3 class="service-card__title">На 1 месяц</h3>
+            <p class="service-card__desc">
+              Краткий анализ динамики: что сейчас актуально и&nbsp;на что стоит обратить внимание.
+            </p>
+            <div class="service-card__footer">
+              <span class="service-card__price">2&nbsp;222 ₽</span>
+              <span class="service-card__duration"></span>
+            </div>
+          </article>
+
+          <!-- Карточка 2.2 -->
+          <article class="service-card">
+            <div class="service-card__num">05</div>
+            <h3 class="service-card__title">На 3 месяца</h3>
+            <p class="service-card__desc">
+              Среднесрочный прогноз с&nbsp;разбором ключевых тем и&nbsp;рекомендациями.
+            </p>
+            <div class="service-card__footer">
+              <span class="service-card__price">3&nbsp;333 ₽</span>
+              <span class="service-card__duration"></span>
+            </div>
+          </article>
+
+          <!-- Карточка 2.3 -->
+          <article class="service-card">
+            <div class="service-card__num">06</div>
+            <h3 class="service-card__title">На 1 год</h3>
+            <p class="service-card__desc">
+              Полный годовой сценарий: тенденции по месяцам, главные точки и&nbsp;зоны роста.
+            </p>
+            <div class="service-card__footer">
+              <span class="service-card__price">4&nbsp;444 ₽</span>
+              <span class="service-card__duration"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       ОТЗЫВЫ
+  ═══════════════════════════════════════════════════ -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-heading">
+    <div class="container">
+      <div class="reviews__head">
+        <span class="badge reveal">Отзывы</span>
+        <h2 class="section-title reveal reveal-delay-1" id="reviews-heading">
+          Что говорят <em>клиенты</em>
+        </h2>
+      </div>
+
+      <!-- КАРУСЕЛЬ — добавляйте/меняйте отзывы -->
+      <div class="carousel reveal reveal-delay-1">
+        <div class="carousel__track" id="carouselTrack">
+
+          <article class="review-card">
+            <div class="review-card__stars" aria-label="5 звёзд">★★★★★</div>
+            <blockquote class="review-card__text">
+              «Пришла с&nbsp;запросом по отношениям — вышла с&nbsp;пониманием себя.
+              Милана объясняет мягко и&nbsp;по делу, без лишнего нагнетания. Очень рекомендую.»
+            </blockquote>
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">А</div>
+              <div>
+                <div class="review-card__name">Алина</div>
+                <div class="review-card__date">Апрель 2024</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__stars" aria-label="5 звёзд">★★★★★</div>
+            <blockquote class="review-card__text">
+              «Делала полный разбор матрицы — это было открытие. Всё совпало с&nbsp;тем,
+              что я давно чувствовала, но не могла сформулировать. Спасибо за бережность.»
+            </blockquote>
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">В</div>
+              <div>
+                <div class="review-card__name">Виктория</div>
+                <div class="review-card__date">Март 2024</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__stars" aria-label="5 звёзд">★★★★★</div>
+            <blockquote class="review-card__text">
+              «Заказала расклад на год перед важным решением. Помогло структурировать мысли
+              и&nbsp;расставить приоритеты. Уже второй раз обращаюсь.»
+            </blockquote>
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">К</div>
+              <div>
+                <div class="review-card__name">Ксения</div>
+                <div class="review-card__date">Январь 2024</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__stars" aria-label="5 звёзд">★★★★★</div>
+            <blockquote class="review-card__text">
+              «Матрица совместимости с&nbsp;партнёром — очень точно. Теперь понимаю,
+              откуда наши разногласия и&nbsp;как с&nbsp;этим работать. Практично и&nbsp;без мистики.»
+            </blockquote>
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">М</div>
+              <div>
+                <div class="review-card__name">Мария</div>
+                <div class="review-card__date">Февраль 2024</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="carousel__controls" aria-label="Управление каруселью">
+        <button class="carousel__arrow" id="prevBtn" aria-label="Назад">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="carousel__dots" id="carouselDots" role="tablist" aria-label="Отзывы"></div>
+        <button class="carousel__arrow" id="nextBtn" aria-label="Вперёд">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       ФОРМА ОБРАТНОЙ СВЯЗИ
+       ЗАМЕНИТЕ "xeqdgkqn" на свой реальный ID из FormSpree!
+       Зарегистрируйтесь на https://formspree.io и создайте форму
+  ═══════════════════════════════════════════════════ -->
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="contact__inner">
+
+        <!-- Левая колонка: текст + соцсети -->
+        <div class="contact__info reveal">
+          <span class="badge">Запись</span>
+          <h2 class="section-title" id="contact-heading">
+            Напишите —<br><em>разберёмся вместе</em>
+          </h2>
+          <p>
+            Заполните форму, я&nbsp;отвечаю в&nbsp;течение суток.
+            Согласуем удобное время и&nbsp;всё необходимое для сеанса.
+          </p>
+
+          <!-- СОЦСЕТИ — ссылки настоящие, иконки SVG -->
+          <div class="social-links">
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/mmlmlnkk"
+               class="social-link"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Instagram Миланы">
+              <div class="social-link__icon" aria-hidden="true">
+                <!-- Иконка Instagram (SVG) -->
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="17.8" cy="6.2" r="1.1" fill="currentColor"/>
+                </svg>
+              </div>
+              Instagram · @mmlmlnkk
+            </a>
+
+            <!-- Telegram -->
+            <a href="https://t.me/mmlmlnk"
+               class="social-link"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Telegram Миланы">
+              <div class="social-link__icon" aria-hidden="true">
+                <!-- Иконка Telegram (SVG) -->
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21.2 3.2L2.4 10.6c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.7c.2.7.4.9 1 .9.5 0 .7-.2 1-.5l2.4-2.4 4.9 3.6c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.4-1.7-1.7-1.2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              Telegram · @mmlmlnk
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@mmlmila"
+               class="social-link"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="TikTok Миланы">
+              <div class="social-link__icon" aria-hidden="true">
+                <!-- Иконка TikTok (SVG) -->
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              TikTok · @mmlmila
+            </a>
+          </div>
+        </div>
+
+        <!-- Форма -->
+        <form
+          class="contact-form reveal reveal-delay-2"
+          id="contactForm"
+          action="https://formspree.io/f/xredakag"
+          method="POST"
+          novalidate
+          aria-label="Форма записи"
+        >
+          <!-- Honeypot FormSpree (скрыт от пользователя) -->
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" aria-hidden="true">
+
+          <div class="form-row">
+            <!-- Имя -->
+            <div class="form-group">
+              <label for="f-name">Ваше имя *</label>
+              <input type="text" id="f-name" name="name"
+                     placeholder="Анна" required autocomplete="given-name">
+            </div>
+            <!-- Контакт -->
+            <div class="form-group">
+              <label for="f-contact">Telegram или WhatsApp *</label>
+              <input type="text" id="f-contact" name="contact_info"
+                     placeholder="@username или +7..." required>
+            </div>
+          </div>
+
+          <!-- Выбор услуги — все 6 услуг -->
+          <div class="form-group">
+            <label for="f-service">Услуга *</label>
+            <select id="f-service" name="service" required>
+              <option value="" disabled selected>Выберите формат…</option>
+              <optgroup label="Матрица судьбы">
+                <option value="Личная матрица судьбы — 2500 ₽">Личная матрица судьбы — 2&nbsp;500 ₽</option>
+                <option value="Матрица совместимости — 3200 ₽">Матрица совместимости — 3&nbsp;200 ₽</option>
+                <option value="Полный разбор матрицы — 4000 ₽">Полный разбор матрицы — 4&nbsp;000 ₽</option>
+              </optgroup>
+              <optgroup label="Расклады на ситуацию">
+                <option value="Расклад на 1 месяц — 2222 ₽">Расклад на 1 месяц — 2&nbsp;222 ₽</option>
+                <option value="Расклад на 3 месяца — 3333 ₽">Расклад на 3 месяца — 3&nbsp;333 ₽</option>
+                <option value="Расклад на 1 год — 4444 ₽">Расклад на 1 год — 4&nbsp;444 ₽</option>
+              </optgroup>
+              <option value="Не уверена, хочу посоветоваться">Не уверена — хочу посоветоваться</option>
+            </select>
+          </div>
+
+          <!-- Сообщение -->
+          <div class="form-group">
+            <label for="f-message">Ваш вопрос или ситуация</label>
+            <textarea id="f-message" name="message" rows="4"
+              placeholder="Опишите вкратце, что вас беспокоит, или просто задайте вопрос…"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-rose" id="submitBtn">
+            <span id="submitText">Отправить запрос</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       ФУТЕР
+  ═══════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <!-- КОПИРАЙТ — меняйте год -->
+        <p class="footer__copy">
+          © 2024 Милана · Матрица судьбы и&nbsp;таро · 5&nbsp;лет практики
+        </p>
+
+        <!-- Иконки соцсетей в футере -->
+        <nav class="footer__socials" aria-label="Соцсети">
+          <a href="https://www.instagram.com/mmlmlnkk"
+             class="footer__social"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Instagram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="17.8" cy="6.2" r="1.1" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="https://t.me/mmlmlnk"
+             class="footer__social"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Telegram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <path d="M21.2 3.2L2.4 10.6c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.7c.2.7.4.9 1 .9.5 0 .7-.2 1-.5l2.4-2.4 4.9 3.6c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.4-1.7-1.7-1.2z"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="https://www.tiktok.com/@mmlmila"
+             class="footer__social"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="TikTok">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО «СПАСИБО» -->
+  <div class="modal-overlay" id="thankModal" role="dialog" aria-modal="true"
+       aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal">
+      <button class="modal__close" id="modalClose" aria-label="Закрыть">✕</button>
+      <div class="modal__icon">🌸</div>
+      <h2 class="modal__title" id="modalTitle">Спасибо!</h2>
+      <p class="modal__text">
+        Ваш запрос отправлен. Я&nbsp;напишу вам в&nbsp;течение суток,
+        чтобы согласовать удобное время.
+      </p>
+      <button class="btn btn-rose" onclick="closeModal()">Хорошо, жду ответа</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    /* ── Навигация: тень при скролле ─────────────────── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 30);
+    }, { passive: true });
+
+    /* ── Мобильное меню ──────────────────────────────── */
+    const burgerBtn   = document.getElementById('burgerBtn');
+    const mobileMenu  = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    function openMobile() {
+      mobileMenu.classList.add('open');
+      burgerBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    burgerBtn.addEventListener('click', openMobile);
+    mobileClose.addEventListener('click', closeMobile);
+    mobileMenu.addEventListener('click', e => { if (e.target === mobileMenu) closeMobile(); });
+
+    /* ── Лёгкий параллакс кругов в Hero ─────────────── */
+    const circle1 = document.getElementById('heroCircle1');
+    const circle2 = document.getElementById('heroCircle2');
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (circle1) circle1.style.transform = `translateY(${y * 0.18}px)`;
+      if (circle2) circle2.style.transform = `translateY(${y * 0.12}px)`;
+    }, { passive: true });
+
+    /* ── Reveal при скролле ──────────────────────────── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ── Карусель отзывов ────────────────────────────── */
+    const track    = document.getElementById('carouselTrack');
+    const dotsWrap = document.getElementById('carouselDots');
+    const prevBtn  = document.getElementById('prevBtn');
+    const nextBtn  = document.getElementById('nextBtn');
+
+    const cards = Array.from(track.querySelectorAll('.review-card'));
+    let current = 0;
+
+    function visibleCount() {
+      return window.innerWidth < 900 ? 1 : 3;
+    }
+    function maxIdx() {
+      return Math.max(0, cards.length - visibleCount());
+    }
+
+    function buildDots() {
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i <= maxIdx(); i++) {
+        const btn = document.createElement('button');
+        btn.className = 'carousel__dot' + (i === current ? ' active' : '');
+        btn.setAttribute('aria-label', `Отзыв ${i + 1}`);
+        btn.setAttribute('role', 'tab');
+        btn.addEventListener('click', () => go(i));
+        dotsWrap.appendChild(btn);
+      }
+    }
+
+    function updateDots() {
+      dotsWrap.querySelectorAll('.carousel__dot')
+        .forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function go(idx) {
+      current = Math.max(0, Math.min(idx, maxIdx()));
+      const gap = 20; // px (1.25rem)
+      const w   = cards[0].offsetWidth + gap;
+      track.style.transform = `translateX(-${current * w}px)`;
+      updateDots();
+    }
+
+    prevBtn.addEventListener('click', () => go(current - 1));
+    nextBtn.addEventListener('click', () => go(current + 1));
+
+    // Авто-прокрутка
+    let autoTimer = setInterval(() => go(current < maxIdx() ? current + 1 : 0), 5000);
+    track.addEventListener('mouseenter', () => clearInterval(autoTimer));
+    track.addEventListener('mouseleave', () => {
+      autoTimer = setInterval(() => go(current < maxIdx() ? current + 1 : 0), 5000);
+    });
+
+    // Свайп
+    let touchX = 0;
+    track.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const diff = touchX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) go(diff > 0 ? current + 1 : current - 1);
+    });
+
+    buildDots();
+    go(0);
+    window.addEventListener('resize', () => { buildDots(); go(Math.min(current, maxIdx())); });
+
+    /* ── Форма: отправка через Fetch + модалка ────────── */
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn   = document.getElementById('submitBtn');
+    const submitText  = document.getElementById('submitText');
+    const thankModal  = document.getElementById('thankModal');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name    = contactForm.name.value.trim();
+      const contact = contactForm.contact_info.value.trim();
+      const service = contactForm.service.value;
+
+      if (!name || !contact || !service) {
+        alert('Пожалуйста, заполните обязательные поля (*).');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitText.textContent = 'Отправляем…';
+
+      try {
+        const res = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          contactForm.reset();
+          openModal();
+        } else {
+          const json = await res.json().catch(() => ({}));
+          alert(json.errors ? json.errors.map(e => e.message).join(', ')
+                            : 'Ошибка отправки. Попробуйте ещё раз.');
+        }
+      } catch {
+        alert('Не удалось отправить форму. Проверьте интернет-соединение.');
+      } finally {
+        submitBtn.disabled = false;
+        submitText.textContent = 'Отправить запрос';
+      }
+    });
+
+    /* ── Модальное окно ──────────────────────────────── */
+    function openModal() {
+      thankModal.classList.add('open');
+      thankModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      thankModal.classList.remove('open');
+      thankModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    thankModal.addEventListener('click', e => { if (e.target === thankModal) closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeModal(); closeMobile(); }
+    });
+  </script>
+</body>
+</html>
